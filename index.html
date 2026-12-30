@@ -190,7 +190,7 @@
       <div class="meta" aria-label="Informations principales">
         <span class="pill">Application Android</span>
         <span class="pill">com.junito.twistnlink</span>
-        <span class="pill">Mise à jour : 1 octobre 2026</span>
+        <span class="pill">Mise à jour : 30 décembre 2026</span>
       </div>
     </header>
 
@@ -228,7 +228,8 @@
         <li>choix de confidentialité, de mesure du jeu et de personnalisation publicitaire.</li>
       </ul>
       <p>
-        Sans connexion Google Play Games, ces données restent sur l’appareil. Après connexion,
+        La sauvegarde locale reste sur l’appareil. La publicité, les statistiques autorisées et
+        les autres services décrits ci-dessous peuvent transmettre des données sans connexion Google Play Games. Après connexion,
         la progression, les monnaies, l’avancement de campagne et des défis, ainsi que le meilleur
         score Chrono personnel sont synchronisés avec Unity Gaming Services. Les classements Chrono
         et Défi quotidien peuvent afficher votre pseudonyme public, votre rang et votre score ou temps.
@@ -238,18 +239,18 @@
 
       <h3>2. Publicités et consentement</h3>
       <p>
-        Le jeu utilise <strong>Unity LevelPlay</strong> pour afficher des publicités
-        interstitielles et des vidéos récompensées. Les réseaux intégrés sont
-        <strong>Unity Ads</strong> et <strong>Google AdMob</strong>. Selon votre région et vos choix, les publicités peuvent être
-        personnalisées ou non personnalisées.
+        Le jeu utilise <strong>Google AdMob</strong> pour afficher des publicités
+        interstitielles et des vidéos récompensées sur Android. Selon votre région
+        et vos choix, les publicités peuvent être personnalisées ou non personnalisées.
       </p>
-      <p>Ces services publicitaires peuvent notamment traiter :</p>
+      <p>Le service publicitaire peut notamment traiter :</p>
       <ul>
         <li>l’adresse IP et une localisation approximative déduite de celle-ci ;</li>
         <li>l’identifiant publicitaire Android et d’autres identifiants liés à l’appareil ou à l’application ;</li>
         <li>le modèle de l’appareil, le système d’exploitation, la langue, le pays et la version de l’application ;</li>
         <li>les affichages, clics, vidéos terminées et autres interactions avec les publicités ;</li>
-        <li>des données de performance, de sécurité, de limitation de fréquence et de prévention de la fraude.</li>
+        <li>un identifiant de joueur pseudonyme utilisé pour vérifier une récompense publicitaire côté serveur ;</li>
+        <li>des journaux de plantage, diagnostics et mesures de performance, ainsi que des données de sécurité, de limitation de fréquence et de prévention de la fraude.</li>
       </ul>
       <p>
         Google User Messaging Platform (UMP) est utilisé comme plateforme de gestion du
@@ -309,26 +310,38 @@
       </p>
 
       <h3 id="account-deletion">6. Suppression du compte et des données</h3>
-      <p>Le traitement manuel de la demande couvre aussi le Défi quotidien : pseudonyme, scores, statistiques, registre protégé de récompenses et références identifiantes dans les archives et bilans. Une donnée devant être conservée pour une obligation légale ou une contestation de transaction est limitée à cette finalité et vous est signalée lors du traitement.</p>
-      <p>
-        Pour demander la suppression de votre compte TwistNLink et des données associées,
-        ouvrez le
-        <a href="https://github.com/Junito34/twistnlink-privacy/issues/new?title=Demande%20de%20suppression%20de%20compte%20TwistNLink" rel="noopener noreferrer">formulaire de demande de suppression</a>
-        et indiquez uniquement votre nom public Google Play Games. Ne publiez aucun mot de passe,
-        code de connexion, adresse ou donnée de paiement. Nous vous indiquerons un canal privé si
-        des informations supplémentaires sont nécessaires pour vérifier que le compte vous appartient.
+      <p>Pour demander la suppression de votre compte TwistNLink, utilisez
+        <a href="mailto:contact.junito.dev@gmail.com?subject=TwistNLink%20-%20Suppression%20de%20compte">l’adresse d’assistance de TwistNLink</a>.
+        Vous pouvez aussi écrire à <strong>contact.junito.dev@gmail.com</strong> sans installer le jeu.
+        Précisez dans votre message si vous demandez l’effacement complet du compte ou uniquement de certaines données, par exemple les statistiques de jeu.
+        Nous vous indiquerons en privé les informations strictement nécessaires pour retrouver le compte ou l’installation et vérifier la demande.
+        N’envoyez ni mot de passe, ni code de connexion, ni données bancaires.
       </p>
-      <p>
-        Une demande vérifiée entraîne la suppression de l’identité joueur TwistNLink, de la
-        progression enregistrée dans Unity Cloud Save et du score associé dans le classement
-        Chrono. La demande est traitée sous 30 jours. Des sauvegardes techniques résiduelles
-        peuvent subsister jusqu’à 90 jours avant leur suppression définitive. Les justificatifs
-        de transaction que Google Play doit conserver restent soumis aux règles de Google.
+      <p>La demande vise le compte TwistNLink et les données associées, dont l’identité de joueur,
+        la sauvegarde et le portefeuille cloud, les classements Chrono et Défi quotidien, les références
+        identifiantes des récompenses, les inscriptions aux notifications et les données Analytics pouvant
+        être rattachées au compte ou à l’installation concernée. Le compte Google lui-même est géré par Google.
+        Certains justificatifs peuvent être conservés pour une obligation légale ou une contestation de transaction.
+        Nous précisons les éventuelles exceptions et leur durée lors du traitement et répondons sous un mois,
+        sauf prolongation prévue par la réglementation.
       </p>
-      <p>
-        Vous pouvez aussi effacer les données locales depuis les réglages Android
-        (« Applications » → « TwistNLink » → « Stockage » → « Effacer les données ») ou en
-        désinstallant l’application. Cela ne supprime pas à lui seul le compte ni les données cloud.
+      <p>Les données restant sur l’appareil peuvent être effacées depuis les réglages Android
+        (« Applications » → « TwistNLink » → « Stockage » → « Effacer les données »).
+        L’effacement local et la désinstallation ne suppriment pas les données cloud.
+      </p>
+
+      <h4>Notifications et conservation</h4>
+      <p>Firebase Cloud Messaging (Google) utilise un identifiant d’installation et un jeton de notification pour acheminer les alertes activées.
+        L’inscription aux alertes du jeu associe au profil le jeton, les préférences, la langue et le fuseau horaire.
+        Vous pouvez désactiver les alertes dans le jeu ou dans Android. Les enregistrements associés au compte sont traités lors de sa suppression.
+        Consultez les <a href="https://firebase.google.com/support/privacy/">durées appliquées par Firebase</a> aux identifiants d’installation.
+      </p>
+      <p>La sauvegarde cloud, le portefeuille et les données identifiantes des classements et récompenses
+        sont conservés pour assurer la reprise du jeu et la vérification des versements, jusqu’à leur effacement ou la suppression
+        du compte, sous réserve des exceptions ci-dessus. Unity conserve les événements Analytics bruts
+        <a href="https://docs.unity.com/en-us/analytics/FAQ">13 mois</a>. Les profils et mesures par joueur restent jusqu’à leur suppression.
+        Google conserve les données d’annonces, de consentement et de transactions selon ses
+        <a href="https://policies.google.com/technologies/retention">règles de conservation</a>.
       </p>
 
       <h3>7. Vos droits et vos choix</h3>
@@ -350,17 +363,15 @@
       <h3>9. Prestataires et politiques applicables</h3>
       <ul>
         <li><a href="https://unity.com/legal/game-player-and-app-user-privacy-policy" rel="noopener noreferrer">Unity — Politique de confidentialité des joueurs et utilisateurs d’applications</a></li>
-        <li><a href="https://unity.com/legal/cookie-policy" rel="noopener noreferrer">Unity — Politique relative aux technologies publicitaires</a></li>
         <li><a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google — Règles de confidentialité</a></li>
         <li><a href="https://support.google.com/googleplay/answer/9037938" rel="noopener noreferrer">Google Play — Achats intégrés</a></li>
       </ul>
 
       <h3>10. Contact</h3>
-      <p>
-        Pour toute question ou demande liée à la confidentialité, utilisez le
-        <a href="https://github.com/Junito34/twistnlink-privacy/issues/new" rel="noopener noreferrer">formulaire public de contact du projet</a>.
-        N’y publiez aucune donnée sensible. Si votre demande comporte des informations
-        personnelles, demandez d’abord un canal de réponse privé.
+      <p>Pour exercer vos droits ou poser une question à Junito au sujet de TwistNLink, écrivez à
+        <a href="mailto:contact.junito.dev@gmail.com">contact.junito.dev@gmail.com</a>.
+        Dans l’Union européenne, vous pouvez également saisir l’autorité de protection des données de votre pays,
+        par exemple la <a href="https://www.cnil.fr/">CNIL</a> en France.
       </p>
 
       <h3>11. Modifications</h3>
@@ -396,7 +407,8 @@
         <li>privacy, gameplay analytics and ad-personalisation choices.</li>
       </ul>
       <p>
-        Without Google Play Games sign-in, this data remains on the device. After sign-in,
+        The local save stays on the device. Advertising, opted-in analytics and the other services
+        described below can send data without a Google Play Games sign-in. After sign-in,
         progress, currencies, campaign and challenge state, and the personal Chrono high score
         are synchronized through Unity Gaming Services. Chrono and Daily leaderboards may display the
         public gaming profile name and score of the top twenty players.
@@ -404,17 +416,18 @@
 
       <h3>2. Advertising and consent</h3>
       <p>
-        The game uses <strong>Unity LevelPlay</strong> to display interstitial and rewarded-video
-        ads. The integrated advertising networks are <strong>Unity Ads</strong> and <strong>Google AdMob</strong>. Depending
-        on your region and choices, ads may be personalised or non-personalised.
+        The game uses <strong>Google AdMob</strong> to display interstitial and rewarded-video
+        ads on Android. Depending on your region and choices, ads may be personalised
+        or non-personalised.
       </p>
-      <p>These advertising services may process data such as:</p>
+      <p>The advertising service may process data such as:</p>
       <ul>
         <li>IP address and approximate location inferred from it;</li>
         <li>the Android advertising ID and other device- or app-related identifiers;</li>
         <li>device model, operating system, language, country, and app version;</li>
         <li>ad impressions, clicks, completed videos, and other ad interactions;</li>
-        <li>performance, security, frequency-capping, and fraud-prevention data.</li>
+        <li>a pseudonymous player ID used to verify an ad reward on the server;</li>
+        <li>crash logs, diagnostics and performance measurements, as well as security, frequency-capping and fraud-prevention data.</li>
       </ul>
       <p>
         Google User Messaging Platform (UMP) is used as the consent management platform. Where
@@ -468,23 +481,35 @@
       </p>
 
       <h3 id="account-deletion-en">6. Account and data deletion</h3>
-      <p>Manual processing also covers Daily Challenge data: public name, scores, statistics, protected reward records and identifying references in archives and summaries. Any record retained for a legal obligation or transaction dispute is restricted to that purpose and explained when processing the request.</p>
-      <p>
-        To request deletion of your TwistNLink account and associated data, open the
-        <a href="https://github.com/Junito34/twistnlink-privacy/issues/new?title=TwistNLink%20account%20deletion%20request" rel="noopener noreferrer">account deletion request form</a>
-        and provide only your public Google Play Games name. Never publish a password, sign-in code,
-        address, or payment information. We will provide a private channel if more information is
-        required to verify account ownership.
+      <p>To request deletion of your TwistNLink account, email
+        <a href="mailto:contact.junito.dev@gmail.com?subject=TwistNLink%20-%20Account%20deletion">TwistNLink support</a>.
+        You can also write to <strong>contact.junito.dev@gmail.com</strong> without installing the game.
+        Say whether you want to delete the entire account or only specific data, such as gameplay analytics.
+        We will tell you privately what is needed to find the account or installation and verify the request.
+        Do not send passwords, sign-in codes or banking information.
       </p>
-      <p>
-        A verified request deletes the TwistNLink player identity, progress stored in Unity Cloud
-        Save, and the associated Chrono leaderboard score. Requests are processed within 30 days.
-        Residual technical backups may remain for up to 90 days before permanent deletion. Google
-        Play transaction records that Google must retain remain subject to Google's policies.
+      <p>The request covers the TwistNLink account and associated data, including the player identity,
+        cloud save and wallet, Chrono and Daily Challenge rankings, identifying reward records,
+        notification registrations, and Analytics data that can be linked to the account or installation.
+        Google manages the Google account itself. Some records may be kept to comply with legal obligations
+        or resolve a transaction dispute. We explain any exceptions and their retention periods when handling
+        the request and respond within one month unless the applicable rules allow an extension.
       </p>
-      <p>
-        You can also clear local data from Android settings ("Apps" → "TwistNLink" → "Storage" →
-        "Clear data") or uninstall the app. This action alone does not delete the account or cloud data.
+      <p>To clear remaining device data, use Android settings (“Apps” → “TwistNLink” → “Storage” →
+        “Clear data”). Clearing local data or uninstalling the app does not delete cloud data.
+      </p>
+
+      <h4>Notifications and retention</h4>
+      <p>Firebase Cloud Messaging (Google) uses an installation ID and notification token to deliver enabled alerts.
+        The game’s alert registration associates the token, preferences, language and time zone with the profile.
+        You can turn alerts off in the game or in Android. Account-linked registrations are addressed when deleting the account.
+        See <a href="https://firebase.google.com/support/privacy/">Firebase’s retention rules</a> for installation IDs.
+      </p>
+      <p>Cloud saves, wallet data and identifying leaderboard and reward records are kept for game recovery and reward verification
+        until erased or the account is deleted, subject to the exceptions above. Unity retains raw Analytics events for
+        <a href="https://docs.unity.com/en-us/analytics/FAQ">13 months</a>. Player profiles and per-player metrics remain until deleted.
+        Google retains advertising, consent and transaction data under its
+        <a href="https://policies.google.com/technologies/retention">retention rules</a>.
       </p>
 
       <h3>7. Your rights and choices</h3>
@@ -505,17 +530,15 @@
       <h3>9. Providers and applicable policies</h3>
       <ul>
         <li><a href="https://unity.com/legal/game-player-and-app-user-privacy-policy" rel="noopener noreferrer">Unity — Game Player and App User Privacy Policy</a></li>
-        <li><a href="https://unity.com/legal/cookie-policy" rel="noopener noreferrer">Unity — Cookie and Advertising Policy</a></li>
         <li><a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Privacy Policy</a></li>
         <li><a href="https://support.google.com/googleplay/answer/9037938" rel="noopener noreferrer">Google Play — In-app purchases</a></li>
       </ul>
 
       <h3>10. Contact</h3>
-      <p>
-        For privacy questions or requests, use the project's
-        <a href="https://github.com/Junito34/twistnlink-privacy/issues/new" rel="noopener noreferrer">public contact form</a>.
-        Do not post sensitive data there. If your request contains personal information, first ask
-        for a private response channel.
+      <p>To exercise your rights or contact Junito about TwistNLink, email
+        <a href="mailto:contact.junito.dev@gmail.com">contact.junito.dev@gmail.com</a>.
+        In the EU, you can also contact your national data protection authority,
+        such as the <a href="https://www.cnil.fr/">CNIL</a> in France.
       </p>
 
       <h3>11. Changes</h3>
